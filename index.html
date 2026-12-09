@@ -229,12 +229,12 @@
 
 html { min-height: 100%; }
 body { min-height: 100vh; background-attachment: fixed; }
-.logo img { display:block; max-width:100%; height:auto; margin:0 auto; }
+.logo img { display:block; width:clamp(220px, 65%, 620px); max-width:100%; height:auto; margin:0 auto; }
 .game, .quick-links a { min-width:0; }
 @media (max-width: 700px) {
  .container { width:94%; padding:20px 0; }
  header { margin-bottom:20px; }
- .logo img { width:85%; }
+ .logo img { width:78%; max-width:340px; }
  .slider { margin:20px auto; aspect-ratio:1920 / 466; }
  .slider img { object-fit:contain; }
  .arrow { padding:6px 9px; font-size:15px; }
@@ -246,6 +246,12 @@ body { min-height: 100vh; background-attachment: fixed; }
  .quick-links { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 8px; padding:5px; }
  .quick-links a { box-sizing:border-box; padding:12px 5px; font-size:clamp(9px,2.7vw,14px); gap:4px; border-width:2px; text-align:center; }
 }
+
+/* Desktop banner: preserve full image */
+@media (min-width: 701px) {
+ .slider { aspect-ratio: 1920 / 466; margin:32px auto; }
+ .slider img { object-fit: contain; }
+}
 </style>
 </head>
 <body>
@@ -254,9 +260,12 @@ body { min-height: 100vh; background-attachment: fixed; }
 <div class="slider">
 
     <img src="https://images.84815068.com/mcs-images/announcement/wp777tlbs2/1776146994933_wp7_PLAY,SHARE,WIN1920x466.png" class="active">
+    <img src=https://images.84815068.com/mcs-images/announcement/wp777tlbs2/1776147825470_WP11-1920x466%20(3).png
+    <img src=https://images.84815068.com/mcs-images/announcement/wp777tlbs2/1776148961678_WP1-1920x466%20(2)%20(1).png
+
     <img src="https://images.84815068.com/mcs-images/announcement/wp777tlbs2/1776149055435_WP2-1920x466.png">
     <img src="https://images.84815068.com/mcs-images/announcement/wp777tlbs2/1778661126566_WP5-1920x466%20(6).png">
-    <img src="">
+    <img src="https://images.84815068.com/mcs-images/announcement/wp777tlbs2/1776149108769_WP3-1920x466.png">
 
     <button class="arrow prev" onclick="changeSlide(-1)">❮</button>
     <button class="arrow next" onclick="changeSlide(1)">❯</button>
