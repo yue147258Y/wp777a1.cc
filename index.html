@@ -13,9 +13,9 @@
             color: white;
             background: linear-gradient(
                 135deg,
-                #17127d,
-                #2920a0,
-                #100d66
+                #88CEFA,
+                #88CEFA,
+                #88CEFA
             );
         }
 
@@ -103,7 +103,7 @@
         }
 
         /* 游戏按钮 */
-        .game a {
+        .game a.link-button {
             display: inline-block;
             padding: 10px 15px;
             background: linear-gradient(
@@ -121,7 +121,7 @@
             transition: 0.3s;
         }
 
-        .game a:hover {
+        .game a.link-button:hover {
             transform: translateY(-5px);
             box-shadow: 0 0 20px gold;
         }
@@ -144,8 +144,8 @@
             border-radius: 50px;
             background: linear-gradient(
                 100deg,
-                #3949e8,
-                #181078
+                #88CEFA,
+                #88CEFA
             );
             color: white;
             font-size: 19px;
@@ -242,7 +242,7 @@ body { min-height: 100vh; background-attachment: fixed; }
  .line { height:4px; margin:16px 0; }
  .games { grid-template-columns:repeat(5,minmax(0,1fr)); gap:4px; padding:14px 5px; border-radius:12px; }
  .number { box-sizing:border-box; width:clamp(34px,11vw,58px); height:clamp(34px,11vw,58px); font-size:16px; margin:0 auto 9px; border-width:2px; }
- .game a { box-sizing:border-box; max-width:100%; padding:7px 4px; font-size:clamp(9px,2.6vw,13px); white-space:nowrap; border-width:1px; }
+ .game a.link-button { box-sizing:border-box; max-width:100%; padding:7px 4px; font-size:clamp(9px,2.6vw,13px); white-space:nowrap; border-width:1px; }
  .quick-links { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px 8px; padding:5px; }
  .quick-links a { box-sizing:border-box; padding:12px 5px; font-size:clamp(9px,2.7vw,14px); gap:4px; border-width:2px; text-align:center; }
 }
@@ -253,6 +253,17 @@ body { min-height: 100vh; background-attachment: fixed; }
  .slider img { object-fit: contain; }
 }
 .slider img { cursor: pointer; }
+
+/* Domain response gauge */
+.game a.number { position:relative; box-sizing:border-box; flex-direction:column; text-decoration:none; cursor:pointer; isolation:isolate; width:84px; height:84px; border:3px solid white; background:#fff; box-shadow:0 0 10px #ffffff88; }
+.game a.number::before { content:""; position:absolute; inset:4px; border-radius:50%; border:1px solid #5274d6; background:repeating-conic-gradient(#5274d6 0deg 1deg, transparent 1deg 15deg); z-index:-2; }
+.game a.number::after { content:""; position:absolute; inset:12px; border-radius:50%; background:white; z-index:-1; }
+.reading { font-size:22px; line-height:1; }
+.unit { font-size:9px; line-height:1.2; margin-top:3px; }
+.number[data-state="unknown"] .reading { color:#68758b; }
+.number[data-state="error"] .reading { color:#b45309; }
+.game a.number:hover { box-shadow:0 0 18px white; }
+@media(max-width:700px) { .game a.number { width:clamp(34px,11vw,58px); height:clamp(34px,11vw,58px); border-width:2px; } .game a.number::before { inset:2px; } .game a.number::after { inset:7px; } .reading { font-size:clamp(10px,3vw,16px); } .unit { font-size:7px; margin-top:1px; } }
 </style>
 </head>
 <body>
@@ -315,28 +326,28 @@ setInterval(() => {
     <section class="games">
 
         <div class="game">
-            <div class="number">87</div>
-            <a href="https://www.wp777w1.cc/" target="_blank">LINK 1</a>
+            <a class="number" href="https://www.wp777w1.cc/" target="_blank" rel="noopener noreferrer" aria-label="LINK 1: open website"><span class="reading">...</span><span class="unit">CHECK</span></a>
+            <a class="link-button" href="https://www.wp777w1.cc/" target="_blank" rel="noopener noreferrer">LINK 1</a>
         </div>
 
         <div class="game">
-            <div class="number">96</div>
-            <a href="https://example.com/game2" target="_blank">LINK 2</a>
+            <a class="number" href="https://example.com/game2" target="_blank" rel="noopener noreferrer" aria-label="LINK 2: open website"><span class="reading">...</span><span class="unit">CHECK</span></a>
+            <a class="link-button" href="https://example.com/game2" target="_blank" rel="noopener noreferrer">LINK 2</a>
         </div>
 
         <div class="game">
-            <div class="number">95</div>
-            <a href="https://example.com/game3" target="_blank">LINK 3</a>
+            <a class="number" href="https://example.com/game3" target="_blank" rel="noopener noreferrer" aria-label="LINK 3: open website"><span class="reading">...</span><span class="unit">CHECK</span></a>
+            <a class="link-button" href="https://example.com/game3" target="_blank" rel="noopener noreferrer">LINK 3</a>
         </div>
 
         <div class="game">
-            <div class="number">93</div>
-            <a href="https://example.com/game4" target="_blank">LINK 4</a>
+            <a class="number" href="https://example.com/game4" target="_blank" rel="noopener noreferrer" aria-label="LINK 4: open website"><span class="reading">...</span><span class="unit">CHECK</span></a>
+            <a class="link-button" href="https://example.com/game4" target="_blank" rel="noopener noreferrer">LINK 4</a>
         </div>
 
         <div class="game">
-            <div class="number">92</div>
-            <a href="https://example.com/game5" target="_blank">LINK 5</a>
+            <a class="number" href="https://example.com/game5" target="_blank" rel="noopener noreferrer" aria-label="LINK 5: open website"><span class="reading">...</span><span class="unit">CHECK</span></a>
+            <a class="link-button" href="https://example.com/game5" target="_blank" rel="noopener noreferrer">LINK 5</a>
         </div>
 
     </section>
@@ -373,6 +384,37 @@ setInterval(() => {
 
 </div>
 
+<script>
+// Measure browser HTTP response time only when CORS permits reading the response.
+const gauges = [...document.querySelectorAll('.game a.number')];
+let checking = false;
+async function checkDomains() {
+ if (checking) return;
+ checking = true;
+ try { await Promise.all(gauges.map(async gauge => {
+  const button = gauge.parentElement.querySelector('.link-button');
+  gauge.href = button.href;
+  const reading = gauge.querySelector('.reading');
+  const unit = gauge.querySelector('.unit');
+  const show = (value, label, state, detail) => { reading.textContent=value; unit.textContent=label; gauge.dataset.state=state; gauge.title=detail; gauge.setAttribute('aria-label',button.textContent.trim()+': '+detail+'; open in new tab'); };
+  if (new URL(button.href).hostname === 'example.com') { show('--','SET','unknown','Placeholder URL; configure the real domain'); return; }
+  show('...','CHECK','pending','Checking HTTP response');
+  const controller = new AbortController();
+  const timer = setTimeout(()=>controller.abort(),8000);
+  const start = performance.now();
+  try {
+   const response = await fetch(button.href,{method:'GET',mode:'cors',cache:'no-store',credentials:'omit',signal:controller.signal});
+   const ms = Math.round(performance.now()-start);
+   if (response.body) response.body.cancel().catch(()=>{});
+   if (response.ok) show(String(ms),'ms','ok','HTTP '+response.status+'; response headers in '+ms+' ms');
+   else show(String(response.status),'HTTP','error','HTTP status '+response.status);
+  } catch(e) { show('--','N/A','unknown','Unable to verify: CORS restriction, network failure or timeout'); }
+  finally { clearTimeout(timer); }
+ })); } finally { checking=false; }
+}
+checkDomains();
+setInterval(()=>{if(!document.hidden) checkDomains();},60000);
+</script>
 </body>
 </html>
 
